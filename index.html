@@ -246,7 +246,17 @@ button{font:inherit;color:inherit}
 .pj .lg.ph img{max-height:none;width:100%;height:100%;object-fit:cover}
 .pj b{font-family:Alexandria,sans-serif;font-weight:600;font-size:16px;line-height:1.35}
 .pj>span:last-child{font-size:14px;color:var(--mut);line-height:1.5}
-.sub2{font-size:22px;margin-top:64px}
+.sub2{font-size:22px;margin-top:64px;margin-bottom:16px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.way{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.way h3{font-size:20px;margin-top:14px}
+.way p{color:var(--mut);font-size:15px;margin-top:8px;line-height:1.7}
+.wt{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.wt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.wt.on{background:#E3F2EA;color:var(--win)}
+.wt.sz{background:#F6EEDB;color:#9A7424}
+.wt.od{background:var(--em3);color:var(--em)}
+.rows+.sub2,.ways+.sub2{margin-top:48px}
 
 /* clients */
 .rows{border-top:1px solid var(--line)}
@@ -459,6 +469,11 @@ button{font:inherit;color:inherit}
  /* clients & projects */
  .row{padding:16px 0}
  .sub2{font-size:20px;margin-top:40px}
+ .ways{grid-template-columns:1fr;gap:10px}
+ .way{padding:18px}
+ .way h3{font-size:18px;margin-top:10px}
+ .way p{font-size:14px}
+ .ways+.sub2{margin-top:36px}
  .projs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
  .pj{padding:12px}
  .pj .lg{height:72px;margin-bottom:8px;padding:10px}
@@ -607,7 +622,13 @@ button{font:inherit;color:inherit}
 <!-- CLIENTS -->
 <section class="sec" id="clients" style="padding-top:0">
  <div class="wrap">
-  <div class="head rv"><span class="kick" data-i18n="c_k">العملاء</span><h2 data-i18n="c_t">علاقات طويلة، مش حملات لمرة واحدة</h2><p data-i18n="c_s">بعضها تخطت ميزانيته الإعلانية مليون ريال.</p></div>
+  <div class="head rv"><span class="kick" data-i18n="c_k">العملاء</span><h2 data-i18n="c_t">علاقات طويلة، وتعاون على مقاس مشروعك</h2><p data-i18n="c_s">شراكة مستمرة، حملات موسمية، أو مشروع محدد حسب الطلب. بعض العملاء تخطت ميزانيتهم الإعلانية مليون ريال.</p></div>
+  <div class="ways">
+   <div class="way rv"><span class="wt on" data-i18n="w1t">مستمر</span><h3 data-i18n="w1h">شراكة شهرية</h3><p data-i18n="w1p">إدارة كاملة للحسابات شهر بشهر، مع تقارير يومية وأسبوعية وشهرية. مناسبة للمتاجر اللي بدها نمو ثابت.</p></div>
+   <div class="way rv"><span class="wt sz" data-i18n="w2t">موسمي</span><h3 data-i18n="w2h">حملات المواسم</h3><p data-i18n="w2p">تجهيز وإطلاق وتوسع خلال المواسم مثل رمضان والعيد واليوم الوطني والجمعة البيضاء، وبعدها تقرير بالنتائج.</p></div>
+   <div class="way rv"><span class="wt od" data-i18n="w3t">حسب الطلب</span><h3 data-i18n="w3h">مشروع محدد</h3><p data-i18n="w3p">تدقيق حساب، إعادة بناء التتبع، إطلاق متجر جديد، أو إدارة لفترة محددة. بتدفع على اللي بتحتاجه بس.</p></div>
+  </div>
+  <h3 class="sub2 rv" data-i18n="rl_t">شراكات مستمرة وطويلة</h3>
   <div class="rows">
    <div class="row rv"><h3 data-i18n="b1">متجر عبايات</h3><span data-i18n="b1d">سنة و4 أشهر</span><span class="p"><span class="on" data-i18n="ongoing">مستمر</span></span></div>
    <div class="row rv"><h3 data-i18n="b2">براند طرح</h3><span data-i18n="b2d">أكثر من سنة</span><span class="p"><span class="on" data-i18n="ongoing">مستمر</span></span></div>
@@ -616,7 +637,7 @@ button{font:inherit;color:inherit}
    <div class="row rv"><h3 data-i18n="b5">براند ملابس رجالية</h3><span></span><span class="p"></span></div>
    <div class="row rv"><h3>Aroma IPTV</h3><span data-i18n="b6d">سنتان و3 أشهر</span><span class="p">Google Ads</span></div>
   </div>
-  <h3 class="sub2 rv" data-i18n="pj_t">ومشاريع اشتغلت عليها عبر السنين</h3>
+  <h3 class="sub2 rv" data-i18n="pj_t">ومشاريع موسمية وحسب الطلب عبر السنين</h3>
   <div class="projs" id="projs"></div>
   <div class="tags rv" data-i18n="tags"><span>قهوة</span><span>أزياء</span><span>أغذية</span><span>عقارات</span><span>محاماة</span><span>تكييف</span><span>عناية بالشعر</span><span>عناية بالبشرة</span><span>عطور</span><span>ساعات</span><span>خدمات رقمية</span></div>
  </div>
@@ -723,7 +744,7 @@ const REV=[
 ];
 
 /* ============ i18n ============ */
-const EN={mq_t:'Mostaql reviews',mq_s:'5/5 on every criterion: professionalism, communication, quality, expertise, on-time delivery, and working together again.',swipe:'Swipe to see more',n0:'Latest results',fd_t:'Results log',fd_s:'Screenshots from ad accounts and stores, updated every month. Swipe and see for yourself.',r_s:'Not reviews written for a website. Real messages I received while working.',o1:'“I’m really happy with you and the whole work, and I hope we continue together and achieve all our dreams.”',o1s:'WhatsApp · business owner',o2:'“Thank you for the great efforts. The work exceeded expectations.”',o2s:'Business owner',o3:'“Excellent performance and great communication. I recommend working with you.”',o3s:'Mostaql',pj_t:'And projects I worked on over the years',brand:'Waleed Mahmoud',n1:'Gallery',n2:'Behind the numbers',n3:'Journey',n4:'Clients',n5:'Client messages',n6:'Contact',
+const EN={mq_t:'Mostaql reviews',mq_s:'5/5 on every criterion: professionalism, communication, quality, expertise, on-time delivery, and working together again.',swipe:'Swipe to see more',n0:'Latest results',fd_t:'Results log',fd_s:'Screenshots from ad accounts and stores, updated every month. Swipe and see for yourself.',r_s:'Not reviews written for a website. Real messages I received while working.',o1:'“I’m really happy with you and the whole work, and I hope we continue together and achieve all our dreams.”',o1s:'WhatsApp · business owner',o2:'“Thank you for the great efforts. The work exceeded expectations.”',o2s:'Business owner',o3:'“Excellent performance and great communication. I recommend working with you.”',o3s:'Mostaql',pj_t:'And seasonal and on-demand projects over the years',brand:'Waleed Mahmoud',n1:'Gallery',n2:'Behind the numbers',n3:'Journey',n4:'Clients',n5:'Client messages',n6:'Contact',
 tag:'Portfolio',role:'E-commerce Media Buyer · 6+ years',lead:'Every piece in this gallery is an original, unedited screenshot from a real account.',
 enter:'Enter the gallery',wa:'WhatsApp',f1:'SAR from one store in one month',f2:'SAR in sales from TikTok',f3:'Snapchat ROAS over 7 months',f4:'Google Ads return',
 g_k:'Gallery map',g_t:'Three wings. Every number has a frame.',g_n:'Platform figures as reported. Final decisions are always based on actual store sales.',
@@ -738,7 +759,7 @@ j2w:'Mar – Nov 2025',j2h:'Media Buyer',j2a:'Social Signature · Saudi marketin
 j3w:'2022 – 2024',j3h:'Marketing Manager',j3a:'Apex Information Technology · Gaza',j3p:'Led the marketing team with annual and monthly plans tied to revenue targets, budgets and performance reporting.',
 j4w:'2020 – now',j4h:'SEO & content',j4a:'Freelance · including Raseed (Saudi Arabia), 2022',j4p:'SEO for 30+ websites, a 680+ product Salla catalog, and ad copy in Saudi dialect.',
 tg1:'Ad platforms',tg2:'Measurement & tracking',tg3:'Stores',tg4:'AI & creative',edu1:"Bachelor's in Marketing & E-Commerce",edu2:'Islamic University · Arabic (native) · English (professional)',cv:'Full CV (PDF)',
-c_k:'Clients',c_t:'Long relationships, not one-off campaigns',c_s:'Some have exceeded a million riyals in ad budget.',
+c_k:'Clients',c_t:'Long relationships, and work shaped to your project',c_s:'An ongoing partnership, seasonal campaigns, or a defined project on demand. Some clients have exceeded a million riyals in ad budget.',w1t:'Ongoing',w1h:'Monthly partnership',w1p:'Full account management month by month, with daily, weekly and monthly reports. For stores that want steady growth.',w2t:'Seasonal',w2h:'Season campaigns',w2p:'Preparing, launching and scaling through seasons like Ramadan, Eid, Saudi National Day and White Friday, followed by a results report.',w3t:'On demand',w3h:'A defined project',w3p:'An account audit, a tracking rebuild, a new store launch, or management for a set period. You pay only for what you need.',rl_t:'Ongoing, long-term partnerships',
 b1:'Abaya store',b1d:'1 year 4 months',ongoing:'Ongoing',b2:'Tarha (headscarf) brand',b2d:'More than a year',b3:'Evelyn hair oil',b3d:'7 months',b4:'Cornflakes brand',b4d:'10 months',b5:'Menswear brand',b6d:'2 years 3 months',
 tags:'<span>Coffee</span><span>Fashion</span><span>Food</span><span>Real estate</span><span>Law firms</span><span>Air conditioning</span><span>Hair care</span><span>Skin care</span><span>Fragrance</span><span>Watches</span><span>Digital services</span>',
 r_k:'Client messages',r_t:'From store owners’ WhatsApp, as is',q1:'“Finally we beat the target… here’s to the million, God willing.”',q2:'“However much thanks and gratitude I offer, it can’t repay the work we did together.”',q3:'“Honestly, I felt at ease working with you.”',qa:'E-commerce store owner',
