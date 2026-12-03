@@ -676,6 +676,14 @@ button{font:inherit;color:inherit}
 <script>
 {
 const D=document,R=D.documentElement;R.classList.add('js');
+/* always open at the top (Google text-highlight links and in-app browsers jump down otherwise),
+   unless the link points to a real section such as #contact */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+let touched=false;['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,()=>touched=true,{once:true,passive:true}));
+const sectionHash=()=>/^#[A-Za-z][\w-]*$/.test(location.hash)?D.getElementById(location.hash.slice(1)):null;
+function toStart(){if(touched)return;const t=sectionHash();if(t)t.scrollIntoView({behavior:'instant'});else if(scrollY>0)scrollTo({top:0,left:0,behavior:'instant'})}
+toStart();addEventListener('load',()=>{toStart();setTimeout(toStart,300);setTimeout(toStart,900)});
+addEventListener('pageshow',e=>{if(e.persisted)return;toStart()});
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N=s=>'<span class="n">'+s+'</span>';
 const tx=(ar,en)=>({ar,en});
@@ -802,7 +810,7 @@ wingsEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)o
 revs.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openLB(REV.filter(r=>r.ok).map(r=>({img:r.img,rev:1})),+b.dataset.r)});
 Promise.all([...WINGS.flatMap(w=>w.ex.map(e=>exists('assets/'+e.img).then(ok=>e.ok=ok))),...REV.map(r=>exists('assets/'+r.img).then(ok=>r.ok=ok))]).then(()=>{
   WINGS.forEach(w=>w.on=w.ex.filter(e=>e.ok));ALL=WINGS.flatMap(w=>w.on);ready=true;render();
-  if(location.hash){const el=D.querySelector(location.hash);el&&el.scrollIntoView()}});
+  toStart()});
 
 /* ============ results feed ============ */
 const FEED=(window.FEED||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
